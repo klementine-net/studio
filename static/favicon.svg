@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<!-- a screen on the table, and a comment pinned to it -->
+	<rect width="32" height="32" rx="7.5" fill="#1b1916" />
+	<rect x="5" y="9" width="18" height="18" rx="3" fill="#f2efe7" />
+	<path d="M17 15.5V10.500a6 6 0 1 1 6 6h-5a1 1 0 0 1-1-1Z" fill="#f26b1d" stroke="#1b1916" stroke-width="2" />
+</svg>

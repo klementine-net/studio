@@ -1,0 +1,6 @@
+node_modules
+/.svelte-kit
+/build
+# the apps: your own, kept where you want them (STUDIO_FOLDER)
+/data
+.env*

@@ -1,0 +1,17 @@
+# Standalone project: without this file pnpm would treat a parent folder as the workspace and
+# install there.
+packages:
+  - '.'
+
+# pnpm 11 refuses dependency build scripts unless they are listed here.
+allowBuilds:
+  esbuild: true
+
+# A version must have been on npm for 7 days before pnpm installs it (pnpm 11's default is one
+# day): a package taken over by someone else is usually found and pulled within that time. The
+# maintainer's own packages are taken as soon as they are published. (As in Tiles.)
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - '@klementine/*'
+minimumReleaseAgeStrict: false
+resolutionMode: highest

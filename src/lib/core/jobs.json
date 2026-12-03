@@ -1,0 +1,340 @@
+{
+	"groups": [
+		{
+			"id": "yourself",
+			"title": "Your account",
+			"note": "Getting in, and what is yours"
+		},
+		{
+			"id": "one",
+			"title": "Making things",
+			"note": "What a person does with one thing they made"
+		},
+		{
+			"id": "many",
+			"title": "Finding things",
+			"note": "What a person does with all of them"
+		},
+		{
+			"id": "people",
+			"title": "Other people",
+			"note": "What others may see and do"
+		},
+		{
+			"id": "app",
+			"title": "The app itself",
+			"note": "How it behaves, and what it may do"
+		},
+		{
+			"id": "pay",
+			"title": "Paying",
+			"note": "From free to paid, and back"
+		}
+	],
+	"jobs": [
+		{
+			"id": "first-run",
+			"group": "yourself",
+			"title": "First run",
+			"covers": "from the first screen to the first useful thing; skip; carry on after closing it half way",
+			"first": "now",
+			"when": ""
+		},
+		{
+			"id": "sign-in",
+			"group": "yourself",
+			"title": "Sign up, sign in, stay signed in",
+			"covers": "the address already known, the code that ran out, signed out while working",
+			"first": "now",
+			"when": "people sign in"
+		},
+		{
+			"id": "back-in",
+			"group": "yourself",
+			"title": "Get back in",
+			"covers": "a forgotten password, a new device, an email address that is gone",
+			"first": "now",
+			"when": "people sign in"
+		},
+		{
+			"id": "profile",
+			"group": "yourself",
+			"title": "Your name and picture",
+			"covers": "where others see them, no picture, a picture that is too large",
+			"first": "now",
+			"when": "people sign in and several people use it"
+		},
+		{
+			"id": "safe",
+			"group": "yourself",
+			"title": "Keep your account safe",
+			"covers": "a second factor, your devices, signing the others out",
+			"first": "later",
+			"when": "people sign in"
+		},
+		{
+			"id": "leave",
+			"group": "yourself",
+			"title": "Take your data, delete your account",
+			"covers": "what goes with it, what others keep, what is still being paid for",
+			"first": "now",
+			"when": "people sign in"
+		},
+		{
+			"id": "create",
+			"group": "one",
+			"title": "Create something",
+			"covers": "its first name, where it lands, leaving it empty",
+			"first": "now",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "rename-remove-get-back",
+			"group": "one",
+			"title": "Rename, remove, get back",
+			"covers": "Undo, a place for removed things, what comes back with it",
+			"first": "now",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "edit-save",
+			"group": "one",
+			"title": "Edit and save",
+			"covers": "a draft, leaving half way, two people at once",
+			"first": "now",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "files",
+			"group": "one",
+			"title": "Add files",
+			"covers": "choose, drop, progress, too large, stopping it",
+			"first": "now",
+			"when": "it takes files or pictures"
+		},
+		{
+			"id": "history",
+			"group": "one",
+			"title": "Look at an earlier version",
+			"covers": "who changed what, going back, coming forward again",
+			"first": "later",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "copy",
+			"group": "one",
+			"title": "Duplicate, start from a template",
+			"covers": "what the copy is called, what it does not take along",
+			"first": "later",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "nothing-here",
+			"group": "many",
+			"title": "Nothing here, loading, nothing found",
+			"covers": "three different screens, each with a way on",
+			"first": "now",
+			"when": ""
+		},
+		{
+			"id": "search",
+			"group": "many",
+			"title": "Search everything",
+			"covers": "from every screen, spelling, what it searched",
+			"first": "now",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "sort-filter",
+			"group": "many",
+			"title": "Sort, filter, keep a view",
+			"covers": "seeing what is hidden, clearing it, a link that keeps it",
+			"first": "later",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "select",
+			"group": "many",
+			"title": "Select several and act on them",
+			"covers": "all on this page or all, some of them failing",
+			"first": "later",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "order",
+			"group": "many",
+			"title": "Order, move, group",
+			"covers": "without dragging, and back again",
+			"first": "later",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "favourites",
+			"group": "many",
+			"title": "Favourites and recent",
+			"covers": "on every device, and when the thing is gone",
+			"first": "later",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "in-out",
+			"group": "many",
+			"title": "Bring data in, take data out",
+			"covers": "a look before it starts, rows that don't fit, taking it back",
+			"first": "later",
+			"when": "it keeps what people make"
+		},
+		{
+			"id": "invite",
+			"group": "people",
+			"title": "Invite someone, and join",
+			"covers": "the wrong address, never opened, somebody who has an account",
+			"first": "now",
+			"when": "people sign in and several people use it"
+		},
+		{
+			"id": "roles",
+			"group": "people",
+			"title": "Who may do what, remove a member",
+			"covers": "the last owner, what happens to their things",
+			"first": "now",
+			"when": "people sign in and several people use it"
+		},
+		{
+			"id": "share",
+			"group": "people",
+			"title": "Share by link, take the link back",
+			"covers": "who can open it, what they see when it is closed",
+			"first": "later",
+			"when": "it keeps what people make and several people use it"
+		},
+		{
+			"id": "comment",
+			"group": "people",
+			"title": "Comment, reply, mention",
+			"covers": "a comment on something that is gone, resolving it",
+			"first": "later",
+			"when": "people sign in and several people use it"
+		},
+		{
+			"id": "report",
+			"group": "people",
+			"title": "Report and block",
+			"covers": "the app stores ask for both where strangers post",
+			"first": "now",
+			"when": "strangers write to each other"
+		},
+		{
+			"id": "switch",
+			"group": "people",
+			"title": "Switch between teams or accounts",
+			"covers": "which one am I in, a link into the other one",
+			"first": "later",
+			"when": "people sign in and several people use it"
+		},
+		{
+			"id": "refer",
+			"group": "people",
+			"title": "Tell a friend",
+			"covers": "what both get, and where it stands",
+			"first": "later",
+			"when": "people sign in"
+		},
+		{
+			"id": "settings",
+			"group": "app",
+			"title": "Settings",
+			"covers": "find one, change it, set it back, a change that isn't saved",
+			"first": "now",
+			"when": ""
+		},
+		{
+			"id": "look",
+			"group": "app",
+			"title": "Language, look, size of text",
+			"covers": "the device decides first, the person wins",
+			"first": "now",
+			"when": ""
+		},
+		{
+			"id": "notify",
+			"group": "app",
+			"title": "Notifications",
+			"covers": "the list, what may reach you, quiet hours, switched off by the system",
+			"first": "now",
+			"when": "it reaches out by itself"
+		},
+		{
+			"id": "permission",
+			"group": "app",
+			"title": "Ask for a permission",
+			"covers": "at the moment it is needed, after a no, taken back later",
+			"first": "now",
+			"when": "it can be installed"
+		},
+		{
+			"id": "failed",
+			"group": "app",
+			"title": "Offline, slow, failed",
+			"covers": "said where it happened, with a way to try again",
+			"first": "now",
+			"when": ""
+		},
+		{
+			"id": "connect",
+			"group": "app",
+			"title": "Connect another service",
+			"covers": "what it may see, when it stops working, taking it away",
+			"first": "later",
+			"when": "it uses other services"
+		},
+		{
+			"id": "keys",
+			"group": "app",
+			"title": "Command menu and shortcuts",
+			"covers": "a list of them, and none that breaks the browser's own",
+			"first": "later",
+			"when": "it runs in a browser"
+		},
+		{
+			"id": "help",
+			"group": "app",
+			"title": "Help and feedback",
+			"covers": "reaching a person, saying which version this is",
+			"first": "now",
+			"when": ""
+		},
+		{
+			"id": "news",
+			"group": "app",
+			"title": "Updates, and what is new",
+			"covers": "never in the way, and too old to go on",
+			"first": "later",
+			"when": "it can be installed"
+		},
+		{
+			"id": "legal",
+			"group": "app",
+			"title": "Terms, privacy, cookies",
+			"covers": "readable before signing up, a no as easy as a yes",
+			"first": "now",
+			"when": ""
+		},
+		{
+			"id": "plan",
+			"group": "pay",
+			"title": "Choose, pay, change, cancel",
+			"covers": "a card that fails, what stays after cancelling, the receipt",
+			"first": "now",
+			"when": "it costs something"
+		},
+		{
+			"id": "limit",
+			"group": "pay",
+			"title": "Reach a limit",
+			"covers": "a warning before it, what still works, the way on",
+			"first": "now",
+			"when": "it costs something"
+		}
+	]
+}

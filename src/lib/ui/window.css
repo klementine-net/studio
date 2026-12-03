@@ -1,0 +1,316 @@
+/*
+ * The window: Tiles' paper, ink and one grey, light and dark. Orange is the agent and nothing else
+ * (DESIGN.md). The screens on the table have a look of their own and read none of this.
+ */
+:root {
+	color-scheme: light dark;
+	--w-ground: light-dark(#f5f3ee, #1b1916);
+	--w-table: light-dark(#e8e4da, #12110f);
+	--w-top: light-dark(#ffffff, #2e2b26);
+	--w-here: light-dark(#ffffff, #2e2b26);
+	--w-ink: light-dark(#24231d, #f2efe7);
+	--w-quiet: light-dark(#5c594e, #bdb6a8);
+	--w-faint: light-dark(#66625a, #aaa498);
+	--w-line: light-dark(rgb(36 35 29 / 0.12), rgb(255 248 235 / 0.12));
+	--w-edge: light-dark(#e2ddd0, #34312b);
+	--w-wash: light-dark(rgb(36 35 29 / 0.06), rgb(255 248 235 / 0.08));
+	--w-pressed: light-dark(rgb(36 35 29 / 0.11), rgb(255 248 235 / 0.14));
+	--w-agent: #f26b1d;
+	--w-agent-ink: light-dark(#a94609, #f58a4b);
+	--w-gone: light-dark(#b3132f, #ffb3bf);
+	--w-float: 0 0 0 1px var(--w-line), 0 2px 6px rgb(0 0 0 / 0.07), 0 16px 44px rgb(0 0 0 / 0.17);
+	--w-font: 'Instrument Sans Variable', system-ui, sans-serif;
+	--w-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+body {
+	margin: 0;
+	background: var(--w-ground);
+	color: var(--w-ink);
+	font: 400 13px/1.45 var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* A thing with a living preview in it is pressed as a whole: the key lies over all of it, beside the
+   preview, since a control can't hold other controls. Put on the key; its parent is the whole. */
+.w-whole {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	outline: none;
+}
+:has(> .w-whole) {
+	position: relative;
+}
+.w-whole::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 8px;
+}
+.w-whole:focus-visible::after {
+	outline: 2px solid var(--w-ink);
+	outline-offset: 2px;
+}
+
+/* The window's own controls. They say what they are by class, so none of this reaches a screen. */
+.w-key {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--w-wash);
+	color: var(--w-ink);
+	font: 600 13px/1 var(--w-font);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: default;
+	flex: none;
+	transition: transform 160ms var(--w-out);
+}
+/* a press is answered at once; keys and their shortcuts never move */
+.w-key:active:not(:disabled) {
+	transform: scale(0.97);
+}
+.w-key:hover {
+	background: var(--w-pressed);
+}
+.w-key[data-kind='main'] {
+	background: var(--w-ink);
+	color: var(--w-ground);
+}
+.w-key[data-kind='main']:hover {
+	opacity: 0.88;
+}
+.w-key[data-kind='bare'] {
+	background: none;
+	color: var(--w-quiet);
+	font-weight: 400;
+}
+.w-key[data-kind='bare']:hover {
+	background: var(--w-wash);
+	color: var(--w-ink);
+}
+.w-key[data-kind='gone'] {
+	background: none;
+	color: var(--w-gone);
+}
+.w-key[data-kind='gone']:hover {
+	background: var(--w-wash);
+}
+.w-key[data-square] {
+	width: 32px;
+	padding: 0;
+	border-radius: 10px;
+}
+.w-key[data-small] {
+	height: 26px;
+	padding: 0 10px;
+	font-size: 12px;
+}
+.w-key[data-small][data-square] {
+	width: 26px;
+	padding: 0;
+	border-radius: 8px;
+}
+.w-key[aria-pressed='true'],
+.w-key[aria-expanded='true'] {
+	background: var(--w-pressed);
+	color: var(--w-ink);
+}
+.w-key:disabled {
+	opacity: 0.4;
+}
+.w-field {
+	width: 100%;
+	box-sizing: border-box;
+	height: 32px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--w-wash);
+	color: var(--w-ink);
+	font: 400 13px/1.4 var(--w-font);
+	outline: none;
+}
+textarea.w-field {
+	height: auto;
+	padding: 7px 10px;
+	resize: none;
+	field-sizing: content;
+	max-height: 160px;
+}
+select.w-field {
+	appearance: none;
+	padding-right: 26px;
+	background-image:
+		linear-gradient(45deg, transparent 50%, var(--w-quiet) 50%),
+		linear-gradient(-45deg, transparent 50%, var(--w-quiet) 50%);
+	background-size: 5px 5px;
+	background-position:
+		right 13px center,
+		right 8px center;
+	background-repeat: no-repeat;
+	text-overflow: ellipsis;
+}
+select.w-field option {
+	background: var(--w-top);
+	color: var(--w-ink);
+}
+.w-field::placeholder {
+	color: var(--w-quiet);
+	opacity: 1;
+}
+:is(.w-key, .w-field, .w-focus):focus-visible {
+	outline: 2px solid var(--w-ink);
+	outline-offset: 1px;
+}
+.w-quiet {
+	color: var(--w-quiet);
+}
+.w-small {
+	font-size: 12px;
+	line-height: 1.4;
+}
+.w-segments {
+	display: flex;
+	gap: 2px;
+	padding: 2px;
+	border-radius: 8px;
+	background: var(--w-wash);
+}
+.w-segments button {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 28px;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--w-quiet);
+	font: 400 12px/1 var(--w-font);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.w-segments button:hover {
+	color: var(--w-ink);
+}
+.w-segments button[aria-checked='true'] {
+	background: var(--w-top);
+	color: var(--w-ink);
+	font-weight: 600;
+	box-shadow: 0 0 0 1px var(--w-line);
+}
+.w-segments button:focus-visible {
+	outline: 2px solid var(--w-ink);
+	outline-offset: 1px;
+}
+
+/* What lies on top and grows out of what was pressed: a menu, a thread, a small window. bits-ui says where it
+   comes from and when it goes. */
+.w-float {
+	z-index: 20;
+	border-radius: 14px;
+	background: var(--w-top);
+	color: var(--w-ink);
+	box-shadow: var(--w-float);
+	outline: none;
+	transform-origin: var(
+		--bits-popover-content-transform-origin,
+		var(--bits-dropdown-menu-content-transform-origin, var(--from, 50% 0))
+	);
+	transition:
+		opacity 160ms var(--w-out),
+		scale 160ms var(--w-out);
+}
+.w-float[data-starting-style] {
+	opacity: 0;
+	scale: 0.97;
+}
+.w-float[data-ending-style] {
+	opacity: 0;
+	scale: 0.98;
+	transition-duration: 110ms;
+}
+:root[data-by='keys'] .w-float {
+	transition: none;
+}
+.w-menu {
+	min-width: 168px;
+	padding: 5px;
+	border-radius: 12px;
+}
+.w-menu [role^='menuitem'] {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 32px;
+	padding: 0 10px;
+	border-radius: 8px;
+	outline: none;
+	white-space: nowrap;
+	cursor: default;
+}
+.w-menu [role^='menuitem'][data-highlighted] {
+	background: var(--w-wash);
+}
+.w-menu [role^='menuitem'][data-gone] {
+	color: var(--w-gone);
+}
+.w-menu [role='separator'] {
+	height: 1px;
+	margin: 5px 10px;
+	background: var(--w-line);
+}
+.w-hint {
+	z-index: 30;
+	padding: 5px 9px;
+	border-radius: 8px;
+	background: var(--w-ink);
+	color: var(--w-ground);
+	font: 400 12px/1.3 var(--w-font);
+	transition:
+		opacity 125ms var(--w-out),
+		scale 125ms var(--w-out);
+	transform-origin: var(--bits-tooltip-content-transform-origin);
+}
+.w-hint:is([data-starting-style], [data-ending-style]) {
+	opacity: 0;
+	scale: 0.97;
+}
+.w-hint[data-state='instant-open'] {
+	transition: none;
+}
+.w-hint kbd {
+	margin-left: 6px;
+	font: inherit;
+	opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+	.w-key,
+	.w-float,
+	.w-hint {
+		transition-property: opacity;
+	}
+	.w-key:active:not(:disabled) {
+		transform: none;
+	}
+	.w-float[data-starting-style],
+	.w-float[data-ending-style] {
+		scale: 1;
+	}
+}
