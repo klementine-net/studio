@@ -1,6 +1,6 @@
 # Klementine Studio
 
-Design a whole app together with the agent you already have. Studio is an endless canvas, as in Figma or Penpot, but
+Design a whole app together with the agent you already have. Studio is an endless canvas, but
 nothing on it is a picture of an app: every screen is made of living parts in the browser's own layout. Your agent works
 on it over MCP. You watch, point, comment and change things by hand.
 
@@ -136,7 +136,7 @@ Written by AI coding agents (Claude Code), directed by the maintainer.
 
 The frame of the window follows [Tiles](https://github.com/klementine-net/tiles), and with it the shape Notion and
 [AFFiNE](https://github.com/toeverything/AFFiNE) gave such tools; comments on a canvas follow
-[Penpot](https://github.com/penpot/penpot). Layout only, no code. Icons: [Phosphor](https://phosphoricons.com) (MIT). Fonts: Instrument Sans,
+[Penpot](https://github.com/penpot/penpot). From these three the shape only, no code. Icons: [Phosphor](https://phosphoricons.com) (MIT). Fonts: Instrument Sans,
 Inter Tight, DM Sans, Fraunces, Space Grotesk (SIL Open Font License), from [Fontsource](https://fontsource.org). The paper is
 [Tiptap](https://tiptap.dev) (MIT), menus and hints are [bits-ui](https://bits-ui.com) (MIT).
 
