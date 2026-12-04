@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-	<!-- a screen on the table, and a comment pinned to it -->
+	<!-- A screen, and an answer on it: you comment, and the speech bubble that answers is Klementine.
+	     One drawing for every size: its straight edges lie on whole pixels at 16 and 32. Her orange
+	     here is #ff8432, the one for small marks; her face is the one of her app icon, the mouth a
+	     little heavier. -->
 	<rect width="32" height="32" rx="7.5" fill="#1b1916" />
-	<rect x="5" y="9" width="18" height="18" rx="3" fill="#f2efe7" />
-	<path d="M17 15.5V10.500a6 6 0 1 1 6 6h-5a1 1 0 0 1-1-1Z" fill="#ff8432" stroke="#1b1916" stroke-width="2" />
+	<rect x="4" y="12" width="16" height="16" rx="2.8" fill="#f2efe7" />
+	<path d="M12 12a8 8 0 1 1 8 8h-6.8a1.2 1.2 0 0 1-1.2-1.2Z" fill="#ff8432" stroke="#1b1916" stroke-width="4" paint-order="stroke" />
+	<g transform="translate(20 12) scale(.08241) translate(-200 -209)" fill="#24231d">
+		<path id="eye" d="M160.76 168h6.48q15.12 0 15.12 15.12v22.08q0 6.8-6.8-1.17-11.56-10.46-23.12 0-6.8 7.97-6.8 1.17v-22.08q0-15.12 15.12-15.12Z" />
+		<use href="#eye" x="72" />
+		<path d="M185.7 240q14.3 11.44 28.6 0" fill="none" stroke="#24231d" stroke-width="11" stroke-linecap="round" />
+	</g>
 </svg>
